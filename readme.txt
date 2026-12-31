@@ -2,9 +2,9 @@
 Contributors: giantwpsolutions, developerhabib
 Tags: upsell, woocommerce, order bump, checkout, cross-sell
 Requires at least: 5.8
-Tested up to: 6.9
-Requires PHP: 8.0
-Stable tag: 1.1.0
+Tested up to: 7.2
+Requires PHP: 8.1
+Stable tag: 1.1.1
 WC requires at least: 3.0.0
 WC tested up to: 10.4.3
 License: GPLv2 or later

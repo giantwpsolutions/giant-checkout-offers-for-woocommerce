@@ -304,7 +304,7 @@ class PostPurchase {
 
 		$order_id   = absint( $_POST['order_id']   ?? 0 );
 		$product_id = absint( $_POST['product_id'] ?? 0 );
-		$bump_id    = sanitize_text_field( $_POST['bump_id'] ?? '' );
+		$bump_id    = sanitize_text_field( wp_unslash( $_POST['bump_id'] ?? '' ) );
 
 		if ( ! $order_id || ! $product_id ) {
 			wp_send_json_error( [ 'message' => __( 'Invalid request.', 'giant-checkout-offers-for-woocommerce' ) ] );

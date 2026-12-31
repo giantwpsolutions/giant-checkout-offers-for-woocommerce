@@ -3,17 +3,17 @@
  * Plugin Name: Giant Checkout Offers for WooCommerce
  * Plugin URI: https://www.giantwpsolutions.com/giant-checkout-offers-for-woocommerce/
  * Description: Boost your WooCommerce sales with beautiful checkout offers. Show irresistible order bumps at checkout to increase average order value and revenue.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Author: Giant WP Solutions
  * Author URI: https://giantwpsolutions.com
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: giant-checkout-offers-for-woocommerce
  * Requires at least: 5.8
- * Tested up to: 6.9
+ * Tested up to: 7.2
  * WC requires at least: 3.0.0
  * WC Tested up to: 10.4.3
- * Requires PHP: 8.0
+ * Requires PHP: 8.1
  * Requires Plugins: woocommerce
  * WooCommerce HPOS support: yes
  * Domain path: /languages
@@ -27,12 +27,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once __DIR__ . '/vendor/autoload.php';
 require_once __DIR__ . '/app/functions.php';
 
+
 /**
  * The main plugin class.
  */
 final class Giant_Checkout_Offers {
 
-    const version = '1.1.0';
+    const version = '1.1.1';
 
     public function __construct() {
         register_activation_hook( __FILE__, [ $this, 'activate' ] );

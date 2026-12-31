@@ -43,7 +43,7 @@ class Assets {
                 'gcow-vue-app',
                 $prod_js,
                 [ 'wp-i18n' ],
-                time(),
+                GCOW_VERSION,
                 true
             );
 
@@ -51,7 +51,7 @@ class Assets {
                 'gcow-vue-styles',
                 $prod_css,
                 [],
-                time()
+                GCOW_VERSION
             );
         
 

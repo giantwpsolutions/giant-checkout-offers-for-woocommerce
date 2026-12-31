@@ -49,6 +49,9 @@ class Frontend {
 
 		// Save bump meta to order items
 		add_action( 'woocommerce_checkout_create_order_line_item', [ $this, 'save_bump_meta_to_order_item' ], 10, 4 );
+
+		// Block checkout/cart compatibility — inject bumps into WC block pages
+		add_filter( 'render_block', [ $this, 'inject_bumps_into_blocks' ], 10, 2 );
 	}
 
 	/**
@@ -73,7 +76,7 @@ class Frontend {
 			'gcow-frontend',
 			GCOW_PLUGIN_URL . 'assets/js/frontend.js',
 			[ 'jquery' ],
-			time(),
+			GCOW_VERSION,
 			true
 		);
 
@@ -87,11 +90,6 @@ class Frontend {
 		);
 	}
 
-	/**
-	 * Display order bump on checkout page.
-	 *
-	 * @return void
-	 */
 	/**
 	 * Templates that may only appear on the cart page.
 	 */
@@ -145,6 +143,60 @@ class Frontend {
 			return;
 		}
 		$this->display_bumps_at_position( $current_position );
+	}
+
+	/**
+	 * Inject order bumps into WooCommerce block-based checkout and cart pages.
+	 * Classic shortcode hooks handle non-block pages; this handles block pages.
+	 * The two paths are mutually exclusive — classic hooks never fire inside block pages.
+	 *
+	 * @param string $block_content Rendered block HTML.
+	 * @param array  $block         Block data array.
+	 * @return string
+	 */
+	public function inject_bumps_into_blocks( $block_content, $block ) {
+		if ( ! is_checkout() && ! is_cart() ) {
+			return $block_content;
+		}
+
+		$before_map = [
+			'woocommerce/checkout-payment-block'       => 'checkout_before_payment',
+			'woocommerce/checkout-order-summary-block' => 'checkout_before_review',
+			'woocommerce/cart-totals-block'            => 'cart_before_totals',
+		];
+
+		$after_map = [
+			'woocommerce/checkout-payment-block'       => 'checkout_after_payment',
+			'woocommerce/checkout-order-summary-block' => 'checkout_after_review',
+			'woocommerce/cart-totals-block'            => 'cart_after_totals',
+		];
+
+		$block_name = $block['blockName'] ?? '';
+
+		if ( ! isset( $before_map[ $block_name ] ) && ! isset( $after_map[ $block_name ] ) ) {
+			return $block_content;
+		}
+
+		$prepend = '';
+		$append  = '';
+
+		if ( isset( $before_map[ $block_name ] ) ) {
+			ob_start();
+			$this->display_bumps_at_position( $before_map[ $block_name ] );
+			$prepend = ob_get_clean();
+		}
+
+		if ( isset( $after_map[ $block_name ] ) ) {
+			ob_start();
+			$this->display_bumps_at_position( $after_map[ $block_name ] );
+			$append = ob_get_clean();
+		}
+
+		if ( '' === $prepend && '' === $append ) {
+			return $block_content;
+		}
+
+		return $prepend . $block_content . $append;
 	}
 
 	/**
