@@ -4,7 +4,7 @@ Tags: upsell, woocommerce, order bump, checkout, cross-sell
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 WC requires at least: 3.0.0
 WC tested up to: 10.4.3
 License: GPLv2 or later
@@ -235,6 +235,11 @@ The data is used to generate a product-to-bump recommendation map using AI analy
 8. Pro Analytics dashboard with revenue charts and per-bump conversion stats
 
 == Changelog ==
+
+= 1.1.2 — 02-01-2027 =
+* Fixed order bumps not displaying on WooCommerce block-based checkout and cart pages
+* Fixed missing wp_unslash() before sanitize_text_field() on post-purchase AJAX handler
+* Fixed asset versioning using time() instead of plugin version — now allows proper browser caching
 
 = 1.1.0 — 26-11-2026 =
 * Fixed analytics REST endpoint not being registered — /gcow/v2/analytics was unreachable

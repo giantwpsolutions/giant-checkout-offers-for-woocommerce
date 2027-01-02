@@ -48,7 +48,7 @@ const deactivating  = ref(false);
 const confirmDeact  = ref(false);
 
 // ─── Computed ─────────────────────────────────────────────────────────────────
-const isActive  = computed(() => licenseStatus.value === 'valid');
+const isActive  = computed(() => ['valid', 'active'].includes(licenseStatus.value));
 const expiresLabel = computed(() => {
   if (!expires.value || expires.value === 'lifetime') return __('Lifetime', 'giant-checkout-offers-for-woocommerce');
   return new Date(expires.value).toLocaleDateString();
@@ -61,7 +61,7 @@ const loadStatus = async () => {
     const res = await licenseService.getStatus();
     if (res.success) {
       licenseStatus.value = res.license_status ?? 'unregistered';
-      licenseKey.value    = licenseStatus.value === 'valid' ? res.license_key : '';
+      licenseKey.value    = ['valid', 'active'].includes(licenseStatus.value) ? res.license_key : '';
       expires.value       = res.expires ?? '';
     }
   } catch { /* silent */ } finally {
